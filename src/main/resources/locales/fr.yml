@@ -1,0 +1,97 @@
+###########################################################################################
+# Ceci est un fichier YML. Fais attention en le modifiant. Vérifie tes modifications      #
+# dans un validateur YAML comme celui de http://yaml-online-parser.appspot.com            #
+###########################################################################################
+
+checkmeout:
+  commands:
+    admin:
+      check:
+        description: "te téléporte sur l'île du joueur qui l'a proposée"
+        parameters: "<nom du joueur>"
+      clearall:
+        description: "efface toutes les contributions"
+      delete:
+        description: "supprime la contribution du joueur"
+        parameters: "<nom du joueur>"
+      description: "Commande admin de CheckMeOut"
+      seesubs:
+        description: "affiche le panneau des contributions"
+    user:
+      description: "Demande aux admins de venir voir ton île !"
+      seesubs:
+        description: "affiche le panneau des contributions"
+  # Section des menus.
+  gui:
+    # Titres des menus de l'addon
+    titles:
+      view: "&0&l Contributions"
+    buttons:
+      # Liste des boutons du menu
+      # Bouton des menus à plusieurs pages pour revenir à la page précédente.
+      previous:
+        name: "&f&l Page précédente"
+        description: |-
+          &7 Va à la page [number]
+      # Bouton des menus à plusieurs pages pour passer à la page suivante.
+      next:
+        name: "&f&l Page suivante"
+        description: |-
+          &7 Va à la page [number]
+      # Bouton du menu joueur pour chaque île
+      island:
+        name: '&f&l [name]'
+        description: |-
+          [owner]
+          [members]
+          [level]
+          [likes]
+        # Texte de [owner] dans la description.
+        owner: "&7&l Propriétaire : &r&b [player]"
+        # Titre avant la liste des membres pour [members] dans la description
+        members-title: "&7&l Membres :"
+        # Chaque membre listé sous le titre pour [members] dans la description
+        member: "&b - [player]"
+        # Texte qui génère le champ [level].
+        level: |-
+          &7 Niveau : &b [level]
+          &7    Place : &b [place]
+        # Généré dans le champ [likes]
+        likes:
+          # Texte généré pour le mode LIKES.
+          likes: |-
+            &7 Nombre de likes : &b [likes]
+            &7    Place : &b [place]
+          # Texte généré pour le mode LIKES_DISLIKES.
+          likes_dislikes: |-
+            &7 Nombre de likes : &b [likes]
+            &7    Place : &b [place_likes]
+            &7 Nombre de dislikes : &b [dislikes]
+            &7    Place : &b [place_dislikes]
+            &7 Rang de l'île : &b [rank]
+            &7    Place : &b [place_rank]
+          # Texte généré pour le mode STARS.
+          stars: |-
+            &7 Moyenne d'étoiles : &b [stars]
+            &7    Place : &b [place]
+          # Texte généré si l'île du joueur n'a aucun like.
+          no-likes: "&7 Aucun like"
+      # Bouton pour une contribution au hasard
+      random:
+        name: "&f&l Contribution au hasard"
+        description: |-
+          &7 Hmm, où est-ce que je vais atterrir ?
+    # Astuces pour les actions.
+    tips:
+      click-to-previous: "&e Clique &7 pour voir la page précédente."
+      click-to-next: "&e Clique &7 pour voir la page suivante."
+      click-to-warp: "&e Clique &7 pour te téléporter."
+      click-to-visit: "&e Clique &7 pour visiter."
+      click-to-check: "&e Clique &7 pour vérifier."
+  conversations:
+    # Préfixe des messages envoyés par le serveur.
+    prefix: "&l&6 [BentoBox] : &r"
+    # Message envoyé si le joueur demandé n'a rien proposé.
+    does-not-exist: "&c Ce joueur n'a proposé aucune contribution !"
+    # Message envoyé s'il n'y a aucune contribution.
+    no-submissions-yet: "&c Il n'y a encore aucune contribution"
