@@ -1,44 +1,44 @@
 ###########################################################################################
-# This is a YML file. Be careful when editing. Check your edits in a YAML checker like    #
-# the one at http://yaml-online-parser.appspot.com                                        #
+# Ceci est un fichier YML. Fais attention en le modifiant. Vérifie tes modifications      #
+# dans un validateur YAML comme celui de http://yaml-online-parser.appspot.com            #
 ###########################################################################################
 
 checkmeout:
   commands:
     admin:
       check:
-        description: "te téléporte à l'île du contributeur"
+        description: "te téléporte sur l'île du joueur qui l'a proposée"
         parameters: "<nom du joueur>"
       clearall:
         description: "efface toutes les contributions"
       delete:
         description: "supprime la contribution du joueur"
         parameters: "<nom du joueur>"
-      description: "Commande Admin CheckMeOut"
+      description: "Commande admin de CheckMeOut"
       seesubs:
         description: "affiche le panneau des contributions"
     user:
-      description: "Dis aux admins de vérifier ton île !"
+      description: "Demande aux admins de venir voir ton île !"
       seesubs:
         description: "affiche le panneau des contributions"
-  # GUI section.
+  # Section des menus.
   gui:
-    # Titles for addon GUI's
+    # Titres des menus de l'addon
     titles:
       view: "&0&l Contributions"
     buttons:
-      # List of buttons in Visit GUI
-      # Button that is used in multi-page GUIs which allows to return to previous page.
+      # Liste des boutons du menu
+      # Bouton des menus à plusieurs pages pour revenir à la page précédente.
       previous:
         name: "&f&l Page précédente"
         description: |-
           &7 Va à la page [number]
-      # Button that is used in multi-page GUIs which allows to go to next page.
+      # Bouton des menus à plusieurs pages pour passer à la page suivante.
       next:
         name: "&f&l Page suivante"
         description: |-
           &7 Va à la page [number]
-      # Button in User GUI for each island
+      # Bouton du menu joueur pour chaque île
       island:
         name: '&f&l [name]'
         description: |-
@@ -46,23 +46,23 @@ checkmeout:
           [members]
           [level]
           [likes]
-        # Text for [owner] in description.
+        # Texte de [owner] dans la description.
         owner: "&7&l Propriétaire : &r&b [player]"
-        # Title before listing members for [members] in description
+        # Titre avant la liste des membres pour [members] dans la description
         members-title: "&7&l Membres :"
-        # List each member under the title for [members] in description
+        # Chaque membre listé sous le titre pour [members] dans la description
         member: "&b - [player]"
-        # Text that generates [level] field.
+        # Texte qui génère le champ [level].
         level: |-
           &7 Niveau : &b [level]
           &7    Place : &b [place]
-        # Generates in [likes] field
+        # Généré dans le champ [likes]
         likes:
-          # Text that is generated for LIKES mode.
+          # Texte généré pour le mode LIKES.
           likes: |-
             &7 Nombre de likes : &b [likes]
             &7    Place : &b [place]
-          # Text that is generated for LIKES_DISLIKES mode.
+          # Texte généré pour le mode LIKES_DISLIKES.
           likes_dislikes: |-
             &7 Nombre de likes : &b [likes]
             &7    Place : &b [place_likes]
@@ -70,18 +70,18 @@ checkmeout:
             &7    Place : &b [place_dislikes]
             &7 Rang de l'île : &b [rank]
             &7    Place : &b [place_rank]
-          # Text that is generated for STARS mode.
+          # Texte généré pour le mode STARS.
           stars: |-
             &7 Moyenne d'étoiles : &b [stars]
             &7    Place : &b [place]
-          # Text that is generated if player has no likes on island.
-          no-likes: "&7 Pas de likes"
-      # Button for a random submission
+          # Texte généré si l'île du joueur n'a aucun like.
+          no-likes: "&7 Aucun like"
+      # Bouton pour une contribution au hasard
       random:
-        name: "&f&l Contribution aléatoire"
+        name: "&f&l Contribution au hasard"
         description: |-
-          &7 Hmm, où vais-je apparaître ?
-    # Tips for the actions.
+          &7 Hmm, où est-ce que je vais atterrir ?
+    # Astuces pour les actions.
     tips:
       click-to-previous: "&e Clique &7 pour voir la page précédente."
       click-to-next: "&e Clique &7 pour voir la page suivante."
@@ -89,9 +89,9 @@ checkmeout:
       click-to-visit: "&e Clique &7 pour visiter."
       click-to-check: "&e Clique &7 pour vérifier."
   conversations:
-    # Prefix for messages that are sent from server.
+    # Préfixe des messages envoyés par le serveur.
     prefix: "&l&6 [BentoBox] : &r"
-    # Message that is sent if there are no submission from requested player.
-    does-not-exist: "&c Il n'y a pas de contribution de ce joueur !"
-    # Message that is sent if there are no submissions at all.
-    no-submissions-yet: "&c Il n'y a pas de contributions pour le moment"
+    # Message envoyé si le joueur demandé n'a rien proposé.
+    does-not-exist: "&c Ce joueur n'a proposé aucune contribution !"
+    # Message envoyé s'il n'y a aucune contribution.
+    no-submissions-yet: "&c Il n'y a encore aucune contribution"
